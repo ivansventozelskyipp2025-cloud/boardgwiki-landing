@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="BoardGwiki — інтерактивний каталог настільних ігор, розумний підбір Smart Matcher за 3 кроки, тематичні збірки та клуб настільних пригод у Львові."
+  />
+  <title>BoardGwiki — Знайди свою ідеальну гру за хвилину</title>
+  <link rel="icon" type="image/png" href="assets/Logo1.png" />
+  <!-- Шрифти з дизайн-системи (ЛР №4): Philosopher та Jura -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Підключення Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            philosopher: ['Philosopher', 'Georgia', 'serif'],
+            jura: ['Jura', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bg: {
+              main: '#18161A',
+              card: '#262328',
+              elevated: '#302C33',
+              input: '#121212',
+              header: '#2F2F2F',
+            },
+            border: {
+              subtle: '#403B43',
+              muted: '#353139',
+            },
+            brand: {
+              gold: '#E79E42',
+              orange: '#FF7A00',
+              orangeHover: '#FF8F26',
+              cream: '#F2EAE0',
+              muted: '#B3ADB7',
+              crimson: '#8B0000',
+              quizBg: '#383428',
+              quizBorder: '#E1CC70',
+            },
+          },
+          boxShadow: {
+            glow: '0 10px 28px -8px rgba(255, 122, 0, 0.45)',
+            card: '0 8px 24px rgba(0, 0, 0, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Кастомні стилі та змінні :root -->
+  <link rel="stylesheet" href="custom-styles.css" />
+</head>
+<body class="bg-bg-main text-brand-cream font-jura antialiased overflow-x-hidden selection:bg-brand-orange selection:text-bg-main">
+
+  <!-- ==================== 1. HEADER (Шапка сайту) ==================== -->
+  <header class="sticky top-0 z-50 bg-bg-main/95 backdrop-blur-md border-b border-border-muted/60">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+      <div class="flex items-center justify-between h-20 sm:h-24 lg:h-28 gap-3 sm:gap-4">
+        <!-- Логотип бренду -->
+        <a
+          href="#"
+          title="На головну BoardGwiki"
+          class="flex items-center gap-3 sm:gap-4 lg:gap-5 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+        >
+          <div class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20 flex-shrink-0 flex items-center justify-center">
+            <img
+              src="assets/Logo1.png"
+              alt="Логотип BoardGwiki — лицарський шолом із золотою руною"
+              class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <span class="font-philosopher font-bold text-xl sm:text-[32px] leading-none text-brand-cream tracking-tight">
+            BoardGwiki
+          </span>
+        </a>
+
+        <!-- Десктопна навігація -->
+        <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-8 xl:gap-10 text-base font-medium">
+          <a
+            href="#benefits"
+            title="Переваги платформи BoardGwiki"
+            class="text-brand-cream hover:text-brand-gold transition-colors rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            Переваги
+          </a>
+          <a
+            href="#results-section"
+            title="Каталог настільних ігор"
+            class="text-brand-cream hover:text-brand-gold transition-colors rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            Каталог
+          </a>
+          <a
+            href="#collections"
+            title="Тематичні збірки ігор"
+            class="text-brand-cream hover:text-brand-gold transition-colors rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            Збірки
+          </a>
+          <a
+            href="#media-hub"
+            title="Відеоогляд та погода у Львові"
+            class="text-brand-cream hover:text-brand-gold transition-colors rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            Медіа
+          </a>
+          <a
+            href="#smart-matcher"
+            title="Перейти до розумного підбору ігор"
+            class="inline-flex items-center gap-2 text-brand-gold hover:text-brand-orange transition-colors rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            <span>Підбір ігор</span>
+            <svg class="w-8 h-8 text-brand-gold" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 23C16.2 23 12 28 11.3 36H32.7C32 28 27.8 23 22 23Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="25" cy="17" r="9.5" fill="#18161A" stroke="currentColor" stroke-width="2.4"/>
+              <circle cx="25" cy="17" r="6" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M18 24L11.5 30.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Пошук та кнопка входу (Desktop) -->
+        <div class="hidden lg:flex items-center gap-3">
+          <label class="relative block w-52 xl:w-60">
+            <span class="sr-only">Пошук ігор за назвою</span>
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-brand-muted pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              data-search-input
+              placeholder="Пошук ігор..."
+              class="w-full bg-bg-input border border-border-subtle rounded-2xl py-2.5 pl-10 pr-4 text-sm text-brand-cream placeholder:text-brand-muted focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 transition-colors"
+            />
+          </label>
+          <a
+            href="#cta-newsletter"
+            title="Підписатися або увійти в кабінет гравця"
+            class="bg-bg-card hover:bg-bg-elevated border border-border-subtle text-brand-cream text-sm font-semibold px-5 py-2.5 rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            Увійти
+          </a>
+        </div>
+
+        <!-- Мобільна кнопка бургер-меню -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Відкрити або закрити навігаційне меню"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-crimson text-brand-cream hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Мобільний рядок пошуку -->
+      <div class="lg:hidden pb-3.5">
+        <label class="relative block">
+          <span class="sr-only">Пошук ігор за назвою</span>
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-brand-muted pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            data-search-input
+            placeholder="Пошук ігор..."
+            class="w-full bg-bg-card/90 border border-border-subtle rounded-xl py-2.5 pl-10 pr-4 text-sm text-brand-cream placeholder:text-brand-muted focus:outline-none focus:border-brand-gold"
+          />
+        </label>
+      </div>
+
+      <!-- Випадаюче мобільне меню -->
+      <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden pb-5 border-t border-border-muted pt-3.5 space-y-2">
+        <a href="#benefits" class="block px-4 py-2.5 rounded-xl bg-bg-card hover:bg-bg-elevated text-brand-cream transition-colors">Переваги</a>
+        <a href="#results-section" class="block px-4 py-2.5 rounded-xl bg-bg-card hover:bg-bg-elevated text-brand-cream transition-colors">Каталог</a>
+        <a href="#collections" class="block px-4 py-2.5 rounded-xl bg-bg-card hover:bg-bg-elevated text-brand-cream transition-colors">Збірки</a>
+        <a href="#media-hub" class="block px-4 py-2.5 rounded-xl bg-bg-card hover:bg-bg-elevated text-brand-cream transition-colors">Медіа та локація</a>
+        <a href="#smart-matcher" class="block px-4 py-2.5 rounded-xl bg-bg-card hover:bg-bg-elevated text-brand-gold font-semibold transition-colors">Підбір ігор</a>
+        <a href="#cta-newsletter" class="block px-4 py-2.5 rounded-xl border border-border-subtle text-brand-cream text-center font-semibold">Увійти / Підписатися</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex flex-col">
+
+    <!-- ==================== 2. HERO SECTION (Головний екран) ==================== -->
+    <section aria-labelledby="hero-title" class="relative overflow-hidden py-6 sm:py-12 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+          <!-- Ліва колонка: єдиний H1, УТП та CTA -->
+          <div class="lg:col-span-5 space-y-5 sm:space-y-6 z-10">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-card border border-border-subtle text-xs sm:text-sm font-semibold text-brand-gold">
+              <span>🎲 Путівник у світ настільних пригод</span>
+            </span>
+            <h1
+              id="hero-title"
+              class="font-philosopher font-bold text-3xl sm:text-5xl lg:text-[58px] xl:text-[64px] leading-[1.08] text-brand-cream lg:text-brand-gold"
+            >
+              Знайди свою ідеальну гру за хвилину
+            </h1>
+            <p class="text-base sm:text-lg lg:text-xl text-brand-muted leading-relaxed max-w-md">
+              Відкривайте нові світи, збирайте власну колекцію та знаходьте безпомилкову гру для наступної вечірки з BoardGwiki.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
+              <a
+                href="#smart-matcher"
+                title="Розпочати підбір гри у Smart Matcher"
+                class="group relative inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orangeHover text-[#18161A] font-bold text-base sm:text-lg px-7 py-3.5 sm:py-4 rounded-2xl shadow-glow transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg-main"
+              >
+                Підібрати гру
+                <span aria-hidden="true" class="absolute right-4 opacity-0 translate-x-1 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">→</span>
+              </a>
+              <a
+                href="#results-section"
+                title="Переглянути популярні ігри каталогу"
+                class="inline-flex items-center justify-center bg-bg-card hover:bg-bg-elevated border border-border-subtle text-brand-cream font-semibold text-base sm:text-lg px-6 py-3.5 sm:py-4 rounded-2xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg-main"
+              >
+                Переглянути каталог
+              </a>
+            </div>
+          </div>
+
+          <!-- Права колонка: ілюстрація столу з Figma -->
+          <div class="hidden sm:block lg:col-span-7 relative">
+            <div class="relative rounded-[26px] overflow-hidden bg-bg-main aspect-[1024/572]">
+              <img
+                src="assets/Hero Section.png"
+                alt="Затишний дерев'яний ігровий стіл з мініатюрами, картками, лицарським шоломом та вогнищем"
+                class="w-full h-full object-cover object-right"
+              />
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-bg-main via-bg-main/55 to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BENEFITS SECTION (Переваги платформи) ==================== -->
+    <section id="benefits" aria-labelledby="benefits-title" class="bg-bg-main border-t border-border-muted/50 py-12 sm:py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="lg:text-center max-w-3xl lg:mx-auto mb-10 sm:mb-12">
+          <h2 id="benefits-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[44px] text-brand-cream">
+            Чому гравці обирають BoardGwiki
+          </h2>
+          <p class="mt-3 text-base sm:text-lg text-brand-muted leading-relaxed">
+            Ми прибрали складні таблиці та нескінченні форуми, залишивши зручні інструменти для швидкого вибору настільної гри.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <article class="bg-bg-card border border-border-muted rounded-2xl p-6 hover:border-brand-gold/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-quizBg border border-brand-quizBorder/50 flex items-center justify-center text-brand-gold text-2xl mb-4" aria-hidden="true">
+              ⚡
+            </div>
+            <h3 class="font-philosopher font-bold text-xl text-brand-cream mb-2">Підбір за 60 секунд</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Алгоритм Smart Matcher враховує кількість друзів, вільний час та бажану глибину правил за три кліки.
+            </p>
+          </article>
+
+          <article class="bg-bg-card border border-border-muted rounded-2xl p-6 hover:border-brand-gold/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-quizBg border border-brand-quizBorder/50 flex items-center justify-center text-brand-gold text-2xl mb-4" aria-hidden="true">
+              🛡️
+            </div>
+            <h3 class="font-philosopher font-bold text-xl text-brand-cream mb-2">Чесний поріг входу</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Чітке маркування складності та реальної тривалості партії допомагає уникнути розчарувань за столом.
+            </p>
+          </article>
+
+          <article class="bg-bg-card border border-border-muted rounded-2xl p-6 hover:border-brand-gold/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-quizBg border border-brand-quizBorder/50 flex items-center justify-center text-brand-gold text-2xl mb-4" aria-hidden="true">
+              🧭
+            </div>
+            <h3 class="font-philosopher font-bold text-xl text-brand-cream mb-2">Кураторські збірки</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Готові добірки для гучної вечірки, дуельного вечора удвох, кооперативних пригод чи першого знайомства.
+            </p>
+          </article>
+
+          <article class="bg-bg-card border border-border-muted rounded-2xl p-6 hover:border-brand-gold/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-quizBg border border-brand-quizBorder/50 flex items-center justify-center text-brand-gold text-2xl mb-4" aria-hidden="true">
+              🔥
+            </div>
+            <h3 class="font-philosopher font-bold text-xl text-brand-cream mb-2">Особистий Wishlist</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Зберігайте вподобані ігри одним натисканням на серце, щоб сформувати список покупок або ігротеки.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SMART MATCHER QUIZ & CATALOG (Продукт) ==================== -->
+    <section id="smart-matcher" aria-labelledby="matcher-title" class="bg-bg-card border-y border-border-muted/60 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="lg:text-center max-w-2xl lg:mx-auto mb-10 sm:mb-12">
+          <h2 id="matcher-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[48px] leading-tight text-brand-cream">
+            Підбір ігор за 3 кроки
+          </h2>
+          <p class="mt-3 text-base sm:text-lg text-brand-muted">
+            Оберіть опції, щоб отримати персональні рекомендації.
+          </p>
+        </div>
+
+        <!-- 3 картки вибору параметрів -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Крок 1 -->
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between text-xs font-semibold mb-2.5 px-1">
+              <span class="text-brand-muted">Крок 1</span>
+              <span class="text-brand-orange font-bold">✓ Обрано</span>
+            </div>
+            <div class="bg-bg-card border border-border-subtle rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between min-h-[320px]">
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-white mb-5">
+                Для кого шукаємо?
+              </h3>
+              <div class="flex flex-col gap-3 my-auto" role="radiogroup" aria-label="Для кого шукаємо?">
+                <button type="button" data-group="players" class="quiz-option is-selected w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-brand-quizBg border border-brand-quizBorder text-brand-quizBorder font-bold text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-quizBorder border-2 border-brand-quizBorder flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Компанія</span>
+                </button>
+                <button type="button" data-group="players" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Сім'я</span>
+                </button>
+                <button type="button" data-group="players" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Для двох</span>
+                </button>
+                <button type="button" data-group="players" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Соло</span>
+                </button>
+              </div>
+            </div>
+            <p class="mt-3 px-1 text-xs text-brand-muted">
+              Для друзів, які люблять грати разом.
+            </p>
+          </div>
+
+          <!-- Крок 2 -->
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between text-xs font-semibold mb-2.5 px-1">
+              <span class="text-brand-muted">Крок 2</span>
+              <span class="text-brand-orange font-bold">✓ Обрано</span>
+            </div>
+            <div class="bg-bg-card border border-border-subtle rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between min-h-[320px]">
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-white mb-5">
+                Скільки часу є?
+              </h3>
+              <div class="flex flex-col gap-3 my-auto" role="radiogroup" aria-label="Скільки часу є?">
+                <button type="button" data-group="time" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">До 30 хв</span>
+                </button>
+                <button type="button" data-group="time" class="quiz-option is-selected w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-brand-quizBg border border-brand-quizBorder text-brand-quizBorder font-bold text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-quizBorder border-2 border-brand-quizBorder flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">1–2 год</span>
+                </button>
+                <button type="button" data-group="time" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Весь вечір</span>
+                </button>
+              </div>
+            </div>
+            <p class="mt-3 px-1 text-xs text-brand-muted">
+              Є час розкласти гру та зануритися в партію.
+            </p>
+          </div>
+
+          <!-- Крок 3 -->
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between text-xs font-semibold mb-2.5 px-1">
+              <span class="text-brand-muted">Крок 3</span>
+              <span class="text-brand-orange font-bold">✓ Обрано</span>
+            </div>
+            <div class="bg-bg-card border border-border-subtle rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between min-h-[320px]">
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-white mb-5">
+                Напружувати мізки?
+              </h3>
+              <div class="flex flex-col gap-3 my-auto" role="radiogroup" aria-label="Напружувати мізки?">
+                <button type="button" data-group="brain" class="quiz-option is-selected w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-brand-quizBg border border-brand-quizBorder text-brand-quizBorder font-bold text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-quizBorder border-2 border-brand-quizBorder flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Так</span>
+                </button>
+                <button type="button" data-group="brain" class="quiz-option w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 rounded-xl bg-bg-elevated border border-transparent text-brand-cream hover:border-brand-quizBorder/50 font-medium text-base transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <span class="quiz-radio w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-bg-card border border-[#89818D] flex-shrink-0"></span>
+                  <span class="flex-1 text-center pr-5 sm:pr-6">Ні</span>
+                </button>
+              </div>
+            </div>
+            <p class="mt-3 px-1 text-xs text-brand-muted">
+              Цікаві рішення, планування й командна стратегія.
+            </p>
+          </div>
+        </div>
+
+        <!-- Сегментований прогрес-бар -->
+        <div class="max-w-xl mx-auto mt-10">
+          <div class="grid grid-cols-4 gap-3" aria-hidden="true">
+            <div class="h-3 rounded-full bg-brand-orange"></div>
+            <div class="h-3 rounded-full bg-brand-orange"></div>
+            <div class="h-3 rounded-full bg-brand-orange"></div>
+            <div class="h-3 rounded-full bg-[#463D3D]"></div>
+          </div>
+          <p class="mt-2 font-philosopher font-bold text-lg text-brand-cream">
+            Крок 3 із 3 — Рекомендації сформовано
+          </p>
+        </div>
+
+        <!-- Перегляд результатів (Каталог карток ігор) -->
+        <div id="results-section" class="mt-14 sm:mt-16">
+          <div class="flex items-baseline justify-between mb-6">
+            <h3 class="font-philosopher font-bold text-2xl sm:text-[32px] text-brand-cream">
+              Перегляд результатів
+            </h3>
+            <span id="results-count" class="text-sm text-brand-muted">
+              3 ігри
+            </span>
+          </div>
+
+          <div
+            id="games-grid"
+            class="flex md:grid md:grid-cols-3 lg:flex lg:flex-wrap gap-5 sm:gap-6 lg:gap-10 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory"
+          >
+            <!-- Картка 1: Глумгейвен -->
+            <article data-game-card data-title="Глумгейвен" class="w-[268px] sm:w-[300px] flex-shrink-0 snap-start bg-[#2B272D] border border-[#3A3234] rounded-3xl overflow-hidden shadow-card flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div>
+                <div class="bg-[#343036] py-3 px-4 text-center border-b border-[#3A3234]">
+                  <h4 class="font-philosopher font-bold text-2xl text-brand-cream">Глумгейвен</h4>
+                </div>
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-bold border-b border-[#3A3234]">
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">30-60 хв ⏳</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">1-4 гравці 👥</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">Помірна ⚔</span>
+                </div>
+                <div class="p-3.5">
+                  <div class="relative rounded-2xl overflow-hidden aspect-[275/231] bg-bg-input">
+                    <img src="assets/Game.png" alt="Обкладинка настільної гри Глумгейвен" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+              <div class="bg-[#343036]/70 border-t border-[#3A3234] py-2.5 flex justify-center">
+                <button type="button" data-wishlist-btn aria-label="Додати Глумгейвен до списку бажаного" aria-pressed="false" class="wishlist-btn p-1.5 rounded-full hover:bg-bg-main/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 4.5C18 7.2 19 9 17.7 11.2C16.8 10.2 15.8 9.5 15.8 8.1C14.2 9.6 13.7 11.4 15.2 12.7" stroke="#FF7A00" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="heart-fill" d="M16 27.5C16 27.5 5.5 20.8 5.5 13.8C5.5 10.5 8 8.2 11 8.2C13 8.2 14.8 9.3 16 11C17.2 9.3 19 8.2 21 8.2C24 8.2 26.5 10.5 26.5 13.8C26.5 20.8 16 27.5 16 27.5Z" fill="transparent" stroke="#E79E42" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Картка 2: Коса -->
+            <article data-game-card data-title="Коса" class="w-[268px] sm:w-[300px] flex-shrink-0 snap-start bg-[#2B272D] border border-[#3A3234] rounded-3xl overflow-hidden shadow-card flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div>
+                <div class="bg-[#343036] py-3 px-4 text-center border-b border-[#3A3234]">
+                  <h4 class="font-philosopher font-bold text-2xl text-brand-cream">Коса</h4>
+                </div>
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-bold border-b border-[#3A3234]">
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">30-60 хв ⏳</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">1-4 гравці 👥</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">Помірна ⚔</span>
+                </div>
+                <div class="p-3.5">
+                  <div class="relative rounded-2xl overflow-hidden aspect-[275/231] bg-bg-input">
+                    <img src="assets/Game-1.png" alt="Обкладинка настільної гри Коса" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+              <div class="bg-[#343036]/70 border-t border-[#3A3234] py-2.5 flex justify-center">
+                <button type="button" data-wishlist-btn aria-label="Додати Коса до списку бажаного" aria-pressed="false" class="wishlist-btn p-1.5 rounded-full hover:bg-bg-main/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 4.5C18 7.2 19 9 17.7 11.2C16.8 10.2 15.8 9.5 15.8 8.1C14.2 9.6 13.7 11.4 15.2 12.7" stroke="#FF7A00" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="heart-fill" d="M16 27.5C16 27.5 5.5 20.8 5.5 13.8C5.5 10.5 8 8.2 11 8.2C13 8.2 14.8 9.3 16 11C17.2 9.3 19 8.2 21 8.2C24 8.2 26.5 10.5 26.5 13.8C26.5 20.8 16 27.5 16 27.5Z" fill="transparent" stroke="#E79E42" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Картка 3: Пандемія -->
+            <article data-game-card data-title="Пандемія" class="w-[268px] sm:w-[300px] flex-shrink-0 snap-start bg-[#2B272D] border border-[#3A3234] rounded-3xl overflow-hidden shadow-card flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div>
+                <div class="bg-[#343036] py-3 px-4 text-center border-b border-[#3A3234]">
+                  <h4 class="font-philosopher font-bold text-2xl text-brand-cream">Пандемія</h4>
+                </div>
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-bold border-b border-[#3A3234]">
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">30-60 хв ⏳</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">1-4 гравці 👥</span>
+                  <span class="bg-brand-crimson text-brand-cream px-2.5 py-1 rounded-full whitespace-nowrap">Помірна ⚔</span>
+                </div>
+                <div class="p-3.5">
+                  <div class="relative rounded-2xl overflow-hidden aspect-[275/231] bg-bg-input">
+                    <img src="assets/Game-2.png" alt="Обкладинка настільної гри Пандемія" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+              <div class="bg-[#343036]/70 border-t border-[#3A3234] py-2.5 flex justify-center">
+                <button type="button" data-wishlist-btn aria-label="Додати Пандемія до списку бажаного" aria-pressed="false" class="wishlist-btn p-1.5 rounded-full hover:bg-bg-main/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                  <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 4.5C18 7.2 19 9 17.7 11.2C16.8 10.2 15.8 9.5 15.8 8.1C14.2 9.6 13.7 11.4 15.2 12.7" stroke="#FF7A00" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="heart-fill" d="M16 27.5C16 27.5 5.5 20.8 5.5 13.8C5.5 10.5 8 8.2 11 8.2C13 8.2 14.8 9.3 16 11C17.2 9.3 19 8.2 21 8.2C24 8.2 26.5 10.5 26.5 13.8C26.5 20.8 16 27.5 16 27.5Z" fill="transparent" stroke="#E79E42" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOW IT WORKS (Як це працює) ==================== -->
+    <section aria-labelledby="how-title" class="bg-bg-main py-12 sm:py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="lg:text-center max-w-4xl lg:mx-auto mb-10 sm:mb-14">
+          <h2 id="how-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[48px] text-brand-cream">
+            Як це працює
+          </h2>
+          <p class="mt-3 text-base sm:text-lg text-brand-muted leading-relaxed">
+            Наш алгоритм Smart Matcher використовує вибрані вами параметри, щоб підібрати ігри, які найкраще пасують до вашого вечора.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
+          <div class="bg-bg-card border border-border-muted/60 rounded-3xl p-6 sm:p-8 flex lg:block items-center gap-4">
+            <span class="lg:hidden w-8 h-8 rounded-full bg-brand-orange text-bg-main font-bold text-sm flex items-center justify-center flex-shrink-0">1</span>
+            <div>
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-brand-cream">
+                <span class="hidden lg:inline">1. </span>Виберіть параметри
+              </h3>
+              <p class="mt-2 lg:mt-4 text-sm sm:text-base text-brand-muted">
+                Оберіть склад, час гри та рівень складності.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bg-card border border-border-muted/60 rounded-3xl p-6 sm:p-8 flex lg:block items-center gap-4">
+            <span class="lg:hidden w-8 h-8 rounded-full bg-brand-orange text-bg-main font-bold text-sm flex items-center justify-center flex-shrink-0">2</span>
+            <div>
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-brand-cream">
+                <span class="hidden lg:inline">2. </span>Отримайте рекомендації
+              </h3>
+              <p class="mt-2 lg:mt-4 text-sm sm:text-base text-brand-muted">
+                Наш алгоритм підбирає ігри за вашими критеріями.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bg-card border border-border-muted/60 rounded-3xl p-6 sm:p-8 flex lg:block items-center gap-4">
+            <span class="lg:hidden w-8 h-8 rounded-full bg-brand-orange text-bg-main font-bold text-sm flex items-center justify-center flex-shrink-0">3</span>
+            <div>
+              <h3 class="font-jura font-bold text-xl sm:text-2xl text-brand-cream">
+                <span class="hidden lg:inline">3. </span>Почніть вечірку
+              </h3>
+              <p class="mt-2 lg:mt-4 text-sm sm:text-base text-brand-muted">
+                Відкривайте нові світи та створюйте незабутні моменти.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. COLLECTIONS (Збірки) ==================== -->
+    <section id="collections" aria-labelledby="collections-title" class="bg-bg-main pb-16 sm:pb-20 lg:pb-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <h2 id="collections-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[48px] text-brand-cream mb-8 sm:mb-12">
+          Збірки
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="#smart-matcher" title="Перейти до збірки Вечірка" class="group block bg-[#121114] border border-border-muted/50 rounded-2xl overflow-hidden hover:border-brand-gold/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <div class="bg-bg-header py-4 px-4 text-center">
+              <span class="text-base font-bold text-[#F5EDE0] group-hover:text-brand-gold transition-colors">Вечірка</span>
+            </div>
+            <div class="py-12 sm:py-14 flex items-center justify-center">
+              <svg class="w-24 h-16 text-brand-quizBorder group-hover:text-brand-gold transition-colors" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+                <circle cx="48" cy="20" r="8" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M33 52C33 41 39.5 34 48 34C56.5 34 63 41 63 52H33Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 50C12 41 17 36 24 36C28 36 31.5 37.8 33.8 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="72" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M84 50C84 41 79 36 72 36C68 36 64.5 37.8 62.2 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="#smart-matcher" title="Перейти до збірки Для двох" class="group block bg-[#121114] border border-border-muted/50 rounded-2xl overflow-hidden hover:border-brand-gold/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <div class="bg-bg-header py-4 px-4 text-center">
+              <span class="text-base font-bold text-[#F5EDE0] group-hover:text-brand-gold transition-colors">Для двох</span>
+            </div>
+            <div class="py-12 sm:py-14 flex items-center justify-center">
+              <svg class="w-24 h-16 text-brand-quizBorder group-hover:text-brand-gold transition-colors" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+                <circle cx="48" cy="20" r="8" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M33 52C33 41 39.5 34 48 34C56.5 34 63 41 63 52H33Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 50C12 41 17 36 24 36C28 36 31.5 37.8 33.8 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="72" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M84 50C84 41 79 36 72 36C68 36 64.5 37.8 62.2 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="#smart-matcher" title="Перейти до збірки Кооператив" class="group block bg-[#121114] border border-border-muted/50 rounded-2xl overflow-hidden hover:border-brand-gold/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <div class="bg-bg-header py-4 px-4 text-center">
+              <span class="text-base font-bold text-[#F5EDE0] group-hover:text-brand-gold transition-colors">Кооператив</span>
+            </div>
+            <div class="py-12 sm:py-14 flex items-center justify-center">
+              <svg class="w-24 h-16 text-brand-quizBorder group-hover:text-brand-gold transition-colors" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+                <circle cx="48" cy="20" r="8" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M33 52C33 41 39.5 34 48 34C56.5 34 63 41 63 52H33Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 50C12 41 17 36 24 36C28 36 31.5 37.8 33.8 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="72" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M84 50C84 41 79 36 72 36C68 36 64.5 37.8 62.2 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="#smart-matcher" title="Перейти до збірки Для початківців" class="group block bg-[#121114] border border-border-muted/50 rounded-2xl overflow-hidden hover:border-brand-gold/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <div class="bg-bg-header py-4 px-4 text-center">
+              <span class="text-base font-bold text-[#F5EDE0] group-hover:text-brand-gold transition-colors">Для початківців</span>
+            </div>
+            <div class="py-12 sm:py-14 flex items-center justify-center">
+              <svg class="w-24 h-16 text-brand-quizBorder group-hover:text-brand-gold transition-colors" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+                <circle cx="48" cy="20" r="8" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M33 52C33 41 39.5 34 48 34C56.5 34 63 41 63 52H33Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 50C12 41 17 36 24 36C28 36 31.5 37.8 33.8 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="72" cy="24" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M84 50C84 41 79 36 72 36C68 36 64.5 37.8 62.2 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. TESTIMONIALS & SOCIAL PROOF (Соціальні докази) ==================== -->
+    <section id="reviews" aria-labelledby="reviews-title" class="bg-bg-card border-y border-border-muted/60 py-14 sm:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="lg:text-center max-w-3xl lg:mx-auto mb-10 sm:mb-12">
+          <h2 id="reviews-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[44px] text-brand-cream">
+            Спільнота BoardGwiki у цифрах та відгуках
+          </h2>
+          <p class="mt-3 text-base sm:text-lg text-brand-muted">
+            Реальні враження гравців, які вже підібрали коробки для своїх вечорів.
+          </p>
+        </div>
+
+        <!-- Плашка метрик довіри -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10">
+          <div class="bg-bg-main/80 border border-border-subtle rounded-2xl p-6 text-center">
+            <p class="font-philosopher font-bold text-3xl sm:text-4xl text-brand-gold">350+</p>
+            <p class="mt-1 text-sm sm:text-base text-brand-muted">Настільних ігор у базі Smart Matcher</p>
+          </div>
+          <div class="bg-bg-main/80 border border-border-subtle rounded-2xl p-6 text-center">
+            <p class="font-philosopher font-bold text-3xl sm:text-4xl text-brand-orange">60 сек</p>
+            <p class="mt-1 text-sm sm:text-base text-brand-muted">Середній час вибору гри на компанію</p>
+          </div>
+          <div class="bg-bg-main/80 border border-border-subtle rounded-2xl p-6 text-center">
+            <p class="font-philosopher font-bold text-3xl sm:text-4xl text-brand-gold">4.9 / 5</p>
+            <p class="mt-1 text-sm sm:text-base text-brand-muted">Оцінка точності рекомендацій спільноти</p>
+          </div>
+        </div>
+
+        <!-- 3 картки відгуків -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <article class="bg-bg-main/70 border border-border-subtle rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-sm sm:text-base text-brand-cream/90 leading-relaxed">
+              «Раніше ми пів години сперечалися, що розкласти в п'ятницю ввечері. Через Smart Matcher за хвилину обрали "Пандемію" — партія пройшла на одному подиху!»
+            </p>
+            <div class="mt-5 pt-4 border-t border-border-muted flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-brand-gold">Олена Ковальчук</span>
+              <span class="text-brand-muted">Компанія з 4 гравців</span>
+            </div>
+          </article>
+
+          <article class="bg-bg-main/70 border border-border-subtle rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-sm sm:text-base text-brand-cream/90 leading-relaxed">
+              «Дуже виручає чесна позначка складності та часу. Взяли "Косу" на вихідні у Львові — дизайн сайту передає ту саму лампову атмосферу затишного столу.»
+            </p>
+            <div class="mt-5 pt-4 border-t border-border-muted flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-brand-gold">Максим Савченко</span>
+              <span class="text-brand-muted">Любитель стратегій</span>
+            </div>
+          </article>
+
+          <article class="bg-bg-main/70 border border-border-subtle rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-sm sm:text-base text-brand-cream/90 leading-relaxed">
+              «Зручно зберігати ігри в бажане прямо під час зустрічі в клубі, а потім замовляти коробку додому. Тепер це наш головний настільний навігатор.»
+            </p>
+            <div class="mt-5 pt-4 border-t border-border-muted flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-brand-gold">Ірина Мельник</span>
+              <span class="text-brand-muted">Новачок у настілках</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MEDIA HUB & INFORMER (Ембеддинг відео + інформер в <aside>) ==================== -->
+    <section id="media-hub" aria-labelledby="media-title" class="bg-bg-main py-14 sm:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="mb-8 sm:mb-12">
+          <h2 id="media-title" class="font-philosopher font-bold text-3xl sm:text-4xl lg:text-[44px] text-brand-cream">
+            Атмосфера ігрової таверни
+          </h2>
+          <p class="mt-2 text-base sm:text-lg text-brand-muted max-w-2xl">
+            Увімкніть фоновий саундтрек для партії та перевірте погоду у Львові, щоб вирішити — зібратися вдома чи завітати до нашого клубу.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- МЕДІАІНТЕГРАЦІЯ №1: Адаптивний ембеддинг YouTube <iframe> (7 колонок) -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="media-video-wrapper aspect-video w-full rounded-2xl shadow-lg">
+              <iframe
+               src="https://www.youtube.com/embed/vyg5jJrZ42s"
+               title="Фонова атмосфера та музика середньовічної таверни для вечора настільних ігор — YouTube плеєр"
+               loading="lazy"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+               referrerpolicy="strict-origin-when-cross-origin"
+               allowfullscreen
+               ></iframe>
+            </div>
+            <p class="text-xs sm:text-sm text-brand-muted">
+              Медіаплеєр адаптовано через CSS-змінні <code class="text-brand-gold">:root</code> та властивість <code class="text-brand-gold">aspect-ratio: 16/9</code>.
+            </p>
+          </div>
+
+          <!-- МЕДІАІНТЕГРАЦІЯ №2: Динамічний інформер погоди у семантичному тезі <aside> (5 колонок) -->
+          <aside
+            aria-label="Інформер погоди у Львові для планування ігрового вечора"
+            class="lg:col-span-5 bg-bg-card border border-border-subtle rounded-2xl p-5 sm:p-6 space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="font-philosopher font-bold text-xl sm:text-2xl text-brand-gold">
+                Погода у Львові на вечір
+              </h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-brand-crimson text-brand-cream font-semibold">
+                Live Інформер
+              </span>
+            </div>
+            <p class="text-sm text-brand-muted leading-relaxed">
+              Прохолодний вечір — ідеальний привід зібрати друзів за великою стратегією з гарячим чаєм.
+            </p>
+
+            <!-- Зовнішній динамічний віджет погоди WeatherWidget.io із асинхронним завантаженням defer -->
+            <div class="rounded-xl overflow-hidden border border-border-muted bg-bg-input min-h-[110px]">
+              <a
+                class="weatherwidget-io"
+                href="https://forecast7.com/uk/49d8424d03/lviv/"
+                data-label_1="ЛЬВІВ"
+                data-label_2="ІГРОВИЙ ВЕЧІР"
+                data-font="Jura"
+                data-icons="Climacons Animated"
+                data-mode="Current"
+                data-theme="dark"
+                data-basecolor="#121212"
+                data-accent="#E79E42"
+                data-textcolor="#F2EAE0"
+                data-highcolor="#FF7A00"
+              >
+                ЛЬВІВ — ПОГОДА ДЛЯ ІГРОВОГО ВЕЧОРА
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. LOCATION MAP & CTA NEWSLETTER (Google Maps + Форма) ==================== -->
+    <section id="cta-newsletter" aria-labelledby="location-cta-title" class="bg-bg-card border-t border-border-muted/60 py-14 sm:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <!-- МЕДІАІНТЕГРАЦІЯ №3: Адаптивна інтерактивна карта Google Maps (7 колонок) -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+            <div>
+              <h2 id="location-cta-title" class="font-philosopher font-bold text-3xl sm:text-4xl text-brand-cream">
+                Ігротека BoardGwiki у Львові
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-brand-muted">
+                Приходьте тестувати новинки наживо: м. Львів, площа Ринок, 1 (щодня з 12:00 до 22:00).
+              </p>
+            </div>
+
+            <figure class="media-map-wrapper flex-1 m-0">
+              <iframe
+                src="https://maps.google.com/maps?q=49.8419,24.0315&z=15&output=embed"
+                title="Інтерактивна карта розташування клубу настільних ігор BoardGwiki у Львові, площа Ринок"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <figcaption class="sr-only">Мапа проїзду до клубу настільних ігор BoardGwiki у центрі Львова</figcaption>
+            </figure>
+          </div>
+
+          <!-- Блок захоплення лідів (CTA-форма підписки для всіх екранів) -->
+          <div class="lg:col-span-5 bg-bg-main border border-border-subtle rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div class="space-y-4">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-quizBg border border-brand-quizBorder text-brand-quizBorder">
+                Щотижневий дайджест
+              </span>
+              <h3 class="font-philosopher font-bold text-2xl sm:text-3xl text-brand-gold leading-snug">
+                Отримуйте добірки найкращих ігор щоп'ятниці
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+                Жодного спаму — лише перевірені рекомендації до вихідних, анонси локалізацій та запрошення на вечірні партії у Львові.
+              </p>
+            </div>
+
+            <form id="newsletter-form" class="mt-8 space-y-4">
+              <div>
+                <label for="newsletter-email" class="block text-sm font-semibold text-brand-cream mb-2">
+                  Ваша електронна пошта
+                </label>
+                <input
+                  id="newsletter-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="player@boardgwiki.ua"
+                  class="w-full bg-bg-input border border-border-subtle rounded-xl px-4 py-3.5 text-sm sm:text-base text-brand-cream placeholder:text-brand-muted focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/40 transition-colors"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-brand-orange hover:bg-brand-orangeHover text-[#18161A] font-bold text-base sm:text-lg py-3.5 px-6 rounded-xl shadow-glow transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg-main"
+              >
+                Підписатися на дайджест
+              </button>
+              <p id="newsletter-status" role="status" class="hidden text-xs sm:text-sm text-brand-gold font-semibold">
+                ✓ Дякуємо! Ви успішно підписалися на ігровий дайджест BoardGwiki.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 10. FOOTER (Підвал) ==================== -->
+  <footer class="bg-bg-card border-t border-border-muted/70 pt-12 sm:pt-16 pb-10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+      <div class="flex flex-col lg:flex-row justify-between gap-10 lg:gap-12">
+        <!-- Бренд та слоган -->
+        <div class="space-y-3">
+          <a href="#" title="Повернутися на початок сторінки" class="font-philosopher font-bold text-[32px] leading-none text-brand-cream hover:text-brand-gold transition-colors">
+            BoardGwiki
+          </a>
+          <p class="text-sm sm:text-base text-brand-muted max-w-xs">
+            Ваш провідник у світ настільних пригод. Створено для затишних вечорів у колі друзів.
+          </p>
+        </div>
+
+        <!-- Навігаційні колонки футера -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 lg:gap-14 text-sm sm:text-base">
+          <div class="space-y-3">
+            <h3 class="font-bold text-brand-cream">Навігація</h3>
+            <ul class="space-y-2 text-brand-muted">
+              <li><a href="#benefits" class="hover:text-brand-gold transition-colors">Переваги</a></li>
+              <li><a href="#results-section" class="hover:text-brand-gold transition-colors">Каталог ігор</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-bold text-brand-cream">Інструменти</h3>
+            <ul class="space-y-2 text-brand-muted">
+              <li><a href="#smart-matcher" class="hover:text-brand-gold transition-colors">Smart Matcher</a></li>
+              <li><a href="#collections" class="hover:text-brand-gold transition-colors">Збірки</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-bold text-brand-cream">Медіа</h3>
+            <ul class="space-y-2 text-brand-muted">
+              <li><a href="#media-hub" class="hover:text-brand-gold transition-colors">Відео та погода</a></li>
+              <li><a href="#reviews" class="hover:text-brand-gold transition-colors">Відгуки</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-bold text-brand-cream">Клуб</h3>
+            <ul class="space-y-2 text-brand-muted">
+              <li><a href="#cta-newsletter" class="hover:text-brand-gold transition-colors">Локація у Львові</a></li>
+              <li><a href="#cta-newsletter" class="hover:text-brand-gold transition-colors">Розсилка</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижній рядок копірайту -->
+      <div class="mt-10 pt-8 border-t border-[#4A4A4A] flex flex-col sm:flex-row justify-between gap-2 text-xs sm:text-sm text-brand-muted">
+        <span>© 2026 BoardGwiki. Усі права захищено.</span>
+        <span>Виконав: Свентозельський Іван Володимирович (група ПП-21)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Зовнішній скрипт віджета погоди WeatherWidget.io з атрибутом defer (не блокує рендеринг HTML) -->
+  <script src="https://weatherwidget.io/js/widget.min.js" defer></script>
+
+  <!-- Інтерактивність сторінки -->
+  <script>
+    // 1. Мобільне бургер-меню
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // 2. Перемикання опцій квізу Smart Matcher
+    const activeOptionClasses = ['is-selected', 'bg-brand-quizBg', 'border-brand-quizBorder', 'text-brand-quizBorder', 'font-bold'];
+    const inactiveOptionClasses = ['bg-bg-elevated', 'border-transparent', 'text-brand-cream', 'font-medium'];
+    const activeRadioClasses = ['bg-brand-quizBorder', 'border-2', 'border-brand-quizBorder'];
+    const inactiveRadioClasses = ['bg-bg-card', 'border', 'border-[#89818D]'];
+
+    document.querySelectorAll('.quiz-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        document.querySelectorAll(`.quiz-option[data-group="${group}"]`).forEach((item) => {
+          item.classList.remove(...activeOptionClasses);
+          item.classList.add(...inactiveOptionClasses);
+          const radio = item.querySelector('.quiz-radio');
+          radio?.classList.remove(...activeRadioClasses);
+          radio?.classList.add(...inactiveRadioClasses);
+        });
+        btn.classList.remove(...inactiveOptionClasses);
+        btn.classList.add(...activeOptionClasses);
+        const activeRadio = btn.querySelector('.quiz-radio');
+        activeRadio?.classList.remove(...inactiveRadioClasses);
+        activeRadio?.classList.add(...activeRadioClasses);
+      });
+    });
+
+    // 3. Додавання в "Бажане"
+    document.querySelectorAll('[data-wishlist-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!active));
+        btn.classList.toggle('is-wishlisted', !active);
+      });
+    });
+
+    // 4. Живий пошук ігор
+    const searchInputs = document.querySelectorAll('[data-search-input]');
+    const gameCards = document.querySelectorAll('[data-game-card]');
+    const resultsCount = document.getElementById('results-count');
+
+    searchInputs.forEach((input) => {
+      input.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        searchInputs.forEach((other) => {
+          if (other !== e.target) other.value = e.target.value;
+        });
+        let visible = 0;
+        gameCards.forEach((card) => {
+          const title = (card.dataset.title || '').toLowerCase();
+          const match = title.includes(query);
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        if (resultsCount) {
+          resultsCount.textContent = `${visible} ${visible === 1 ? 'гра' : visible < 5 && visible > 1 ? 'ігри' : 'ігор'}`;
+        }
+      });
+    });
+
+    // 5. Підтвердження підписки на розсилку
+    const newsletterForm = document.getElementById('newsletter-form');
+    const newsletterStatus = document.getElementById('newsletter-status');
+    newsletterForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      newsletterStatus?.classList.remove('hidden');
+      newsletterForm.reset();
+    });
+  </script>
+</body>
+</html>
