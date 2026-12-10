@@ -17,14 +17,16 @@
 <meta property="og:image" content="https://boardgwiki-landing.vercel.app/assets/Hero%20Section.png" />
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preload" as="image" href="./assets/Hero Section.png" fetchpriority="high" />
+<link rel="preload" as="image" href="./assets/hero-section.webp" fetchpriority="high" />
   <!-- Шрифти з дизайн-системи (ЛР №4): Philosopher та Jura -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
+ <link
+  href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
 
   <!-- Підключення Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -282,7 +284,7 @@
           <div class="hidden sm:block lg:col-span-7 relative">
             <div class="relative rounded-[26px] overflow-hidden bg-bg-main aspect-[1024/572]">
               <img
-                src="assets/Hero Section.png"
+                src="assets/hero-section.webp"
                 alt="Затишний дерев'яний ігровий стіл з мініатюрами, картками, лицарським шоломом та вогнищем"
                 class="w-full h-full object-cover object-right"
               />
@@ -1060,13 +1062,13 @@
           class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
           <img
-            src="./assets/Hero Section.png"
-            alt="Вечірня ігротека BoardGwiki"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+           src="./assets/hero-section.webp"
+           alt="Ілюстрація вечірньої ігротеки BoardGwiki — настільна пригода з мініатюрами та картами біля вогнища"
+           width="1200"
+           height="675"
+           fetchpriority="high"
+           decoding="async"
+            class="w-full h-auto rounded-2xl shadow-2xl object-cover"
           />
           <div class="p-3.5 text-xs text-slate-300 font-medium">Головна зала клубу</div>
         </a>
