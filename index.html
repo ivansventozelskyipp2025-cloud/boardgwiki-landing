@@ -62,6 +62,24 @@
 
   <!-- Кастомні стилі та змінні :root -->
   <link rel="stylesheet" href="custom-styles.css" />
+  <!-- CDN-стилі для Swiper.js v11 та Fancybox v5 (ЛР №10) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+<style>
+  .reviews-swiper .swiper-pagination-bullet {
+    background: #94a3b8;
+    opacity: 0.6;
+  }
+  .reviews-swiper .swiper-pagination-bullet-active {
+    background: #f59e0b;
+    opacity: 1;
+  }
+  .reviews-swiper .swiper-button-next::after,
+  .reviews-swiper .swiper-button-prev::after {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body class="bg-bg-main text-brand-cream font-jura antialiased overflow-x-hidden selection:bg-brand-orange selection:text-bg-main">
 
@@ -221,6 +239,9 @@
               class="font-philosopher font-bold text-3xl sm:text-5xl lg:text-[58px] xl:text-[64px] leading-[1.08] text-brand-cream lg:text-brand-gold"
             >
               Знайди свою ідеальну гру за хвилину
+              <p class="mt-3 text-base sm:text-lg font-medium text-amber-400 min-h-[28px]">
+              <span id="typed-slogan"></span>
+              </p>
             </h1>
             <p class="text-base sm:text-lg lg:text-xl text-brand-muted leading-relaxed max-w-md">
               Відкривайте нові світи, збирайте власну колекцію та знаходьте безпомилкову гру для наступної вечірки з BoardGwiki.
@@ -1000,6 +1021,191 @@
       newsletterForm.reset();
     });
   </script>
+  <!-- Секція медіагалереї (Fancybox v5) та слайдера відгуків (Swiper.js v11) -->
+<section id="community-media" aria-labelledby="galleryHeading" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950/90 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto space-y-20">
+
+    <!-- Компонент 1: Галерея ігор та ігротек (Fancybox v5) -->
+    <div>
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
+          Медіагалерея BoardGwiki
+        </span>
+        <h2 id="galleryHeading" class="text-2xl sm:text-3xl font-bold text-white">
+          Атмосфера наших ігротек та ілюстрації каталогу
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-300">
+          Натисніть на будь-яку картку, щоб відкрити повнорозмірний перегляд із масштабуванням (Zoom) та гортанням.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a
+          href="./assets/Hero Section.png"
+          data-fancybox="boardgwiki-gallery"
+          data-caption="Вечірня ігротека BoardGwiki — пригодницькі кампанії біля вогнища"
+          class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          <img
+            src="./assets/Hero Section.png"
+            alt="Вечірня ігротека BoardGwiki"
+            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+          />
+          <div class="p-3.5 text-xs text-slate-300 font-medium">Головна зала клубу</div>
+        </a>
+
+        <a
+          href="./assets/Game.png"
+          data-fancybox="boardgwiki-gallery"
+          data-caption="Фентезійні стратегії та рольові пригоди для компанії від 3 до 6 гравців"
+          class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          <img
+            src="./assets/Game.png"
+            alt="Фентезійна настільна гра"
+            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+          />
+          <div class="p-3.5 text-xs text-slate-300 font-medium">Епічні фентезі-кампанії</div>
+        </a>
+
+        <a
+          href="./assets/Game-1.png"
+          data-fancybox="boardgwiki-gallery"
+          data-caption="Тактичні дуелі та карткові колодобудівні ігри в каталозі BoardGwiki"
+          class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          <img
+            src="./assets/Game-1.png"
+            alt="Тактична карткова гра"
+            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+          />
+          <div class="p-3.5 text-xs text-slate-300 font-medium">Тактичні дуелі</div>
+        </a>
+
+        <a
+          href="./assets/Game-2.png"
+          data-fancybox="boardgwiki-gallery"
+          data-caption="Сімейні та кооперативні настільні ігри для вечірок"
+          class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          <img
+            src="./assets/Game-2.png"
+            alt="Кооперативна настільна гра"
+            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+          />
+          <div class="p-3.5 text-xs text-slate-300 font-medium">Кооперативні квести</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Компонент 2: Інтерактивний слайдер відгуків (Swiper.js v11 — 5 слайдів) -->
+    <div>
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
+          Відгуки спільноти
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+          Що кажуть гравці про Smart Matcher та ігротеки
+        </h2>
+      </div>
+
+      <div class="swiper reviews-swiper pb-12 px-2">
+        <div class="swiper-wrapper">
+          <!-- Слайд 1 -->
+          <div class="swiper-slide h-auto bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+              <p class="text-slate-300 italic text-sm sm:text-base mb-6">
+                «Завдяки Smart Matcher знайшли ідеальну кооперативну гру для компанії з п’яти друзів буквально за дві хвилини!»
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-slate-700/70">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Марія Ковальчук" class="w-11 h-11 rounded-full object-cover border-2 border-amber-500" />
+              <div>
+                <h3 class="font-bold text-white text-sm">Марія Ковальчук</h3>
+                <p class="text-xs text-slate-400">UI/UX дизайнерка, Львів</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 2 -->
+          <div class="swiper-slide h-auto bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+              <p class="text-slate-300 italic text-sm sm:text-base mb-6">
+                «Дуже зручний каталог зі зрозумілими фільтрами за складністю та часом партії. Більше не доводиться читати десятки форумів.»
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-slate-700/70">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" alt="Олександр Мельник" class="w-11 h-11 rounded-full object-cover border-2 border-amber-500" />
+              <div>
+                <h3 class="font-bold text-white text-sm">Олександр Мельник</h3>
+                <p class="text-xs text-slate-400">Frontend-розробник</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 3 -->
+          <div class="swiper-slide h-auto bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+              <p class="text-slate-300 italic text-sm sm:text-base mb-6">
+                «Ходимо на суботні ігротеки у Львові вже другий місяць. Гейм-майстри пояснюють правила за 5 хвилин, атмосфера супер!»
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-slate-700/70">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Софія Бондаренко" class="w-11 h-11 rounded-full object-cover border-2 border-amber-500" />
+              <div>
+                <h3 class="font-bold text-white text-sm">Софія Бондаренко</h3>
+                <p class="text-xs text-slate-400">Студентка НУ «ЛП»</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 4 -->
+          <div class="swiper-slide h-auto bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+              <p class="text-slate-300 italic text-sm sm:text-base mb-6">
+                «Зручно вести власну колекцію пройдених партій та планувати наступні покупки. Рекомендую всім фанатам стратегій.»
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-slate-700/70">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" alt="Тарас Шевчук" class="w-11 h-11 rounded-full object-cover border-2 border-amber-500" />
+              <div>
+                <h3 class="font-bold text-white text-sm">Тарас Шевчук</h3>
+                <p class="text-xs text-slate-400">Колекціонер настільних ігор</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 5 -->
+          <div class="swiper-slide h-auto bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+              <p class="text-slate-300 italic text-sm sm:text-base mb-6">
+                «Чудовий сервіс для новачків: підібрали легку детективну гру на вечір, тепер збираємося щоп’ятниці.»
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-slate-700/70">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" alt="Ірина Савченко" class="w-11 h-11 rounded-full object-cover border-2 border-amber-500" />
+              <div>
+                <h3 class="font-bold text-white text-sm">Ірина Савченко</h3>
+                <p class="text-xs text-slate-400">Проєктна менеджерка</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Пагінація та кнопки навігації -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev !text-amber-400 hover:!text-amber-300"></div>
+        <div class="swiper-button-next !text-amber-400 hover:!text-amber-300"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
   <!-- Секція адаптивної форми зворотного зв'язку BoardGwiki -->
 <section id="feedback" aria-labelledby="feedbackHeading" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/90 border-t border-slate-800">
   <div class="max-w-3xl mx-auto">
@@ -1220,5 +1426,10 @@
 </div>
 
 <script src="./assets/js/validation.js" defer></script>
+<!-- CDN-бібліотеки (Vanilla JS) та власний модуль ініціалізації (ЛР №10) -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script src="./assets/js/media-plugins.js" defer></script>
 </body>
 </html>
