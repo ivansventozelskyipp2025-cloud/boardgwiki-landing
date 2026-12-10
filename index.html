@@ -16,18 +16,16 @@
 <meta property="og:url" content="https://boardgwiki-landing.vercel.app/" />
 <meta property="og:image" content="https://boardgwiki-landing.vercel.app/assets/Hero%20Section.png" />
 
+<link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preload" as="image" href="./assets/hero-section.webp" fetchpriority="high" />
-  <!-- Шрифти з дизайн-системи (ЛР №4): Philosopher та Jura -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link
+
+<!-- Шрифти з дизайн-системи: Philosopher та Jura -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
   href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap"
   rel="stylesheet"
-  media="print"
-  onload="this.media='all'"
 />
-
   <!-- Підключення Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -283,11 +281,14 @@
           <!-- Права колонка: ілюстрація столу з Figma -->
           <div class="hidden sm:block lg:col-span-7 relative">
             <div class="relative rounded-[26px] overflow-hidden bg-bg-main aspect-[1024/572]">
-              <img
-                src="assets/hero-section.webp"
-                alt="Затишний дерев'яний ігровий стіл з мініатюрами, картками, лицарським шоломом та вогнищем"
+            <img
+               src="assets/hero-section.webp"
+               alt="Затишний дерев'яний ігровий стіл з мініатюрами, картками, лицарським шоломом та вогнищем"
+               width="1200"
+               height="675"
+               decoding="async"
                 class="w-full h-full object-cover object-right"
-              />
+               />
               <div class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-bg-main via-bg-main/55 to-transparent"></div>
             </div>
           </div>
