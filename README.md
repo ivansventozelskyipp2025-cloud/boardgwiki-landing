@@ -12,3 +12,5 @@
 Виконав студент групи ПП-21 **Свентозельський Іван Володимирович** (НУ «Львівська політехніка», 2026).
 
 Статус: підготовлено до публікації на GitHub Pages та Netlify.
+
+https://boardgwiki-landing.vercel.app](https://boardgwiki-landing.vercel.app
