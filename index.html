@@ -1786,5 +1786,60 @@
     document.addEventListener('DOMContentLoaded', renderCatalogFromJSON);
   })();
 </script>
+<script>
+  (function () {
+    const gameRules = [
+      { key: 'Глум', players: ['Компанія', 'Для двох', 'Соло'], time: ['Весь вечір'], brain: ['Так'] },
+      { key: 'Коса', players: ['Компанія', 'Для двох', 'Соло'], time: ['1–2 год', 'Весь вечір'], brain: ['Так'] },
+      { key: 'Пандемія', players: ['Компанія', 'Сім\'я', 'Для двох', 'Соло'], time: ['1–2 год'], brain: ['Так'] },
+      { key: 'Дюна', players: ['Компанія', 'Для двох', 'Соло'], time: ['1–2 год', 'Весь вечір'], brain: ['Так'] },
+      { key: 'Кодові', players: ['Компанія', 'Сім\'я'], time: ['До 30 хв', '1–2 год'], brain: ['Ні'] },
+      { key: 'Каркасон', players: ['Сім\'я', 'Для двох', 'Компанія'], time: ['До 30 хв', '1–2 год'], brain: ['Ні'] }
+    ];
+
+    function getSelectedOption(group) {
+      const selected = document.querySelector(`.quiz-option.is-selected[data-group="${group}"] span:last-child`);
+      return selected ? selected.textContent.trim() : '';
+    }
+
+    function applySmartMatcherFilter() {
+      const players = getSelectedOption('players');
+      const time = getSelectedOption('time');
+      const brain = getSelectedOption('brain');
+
+      const allCards = [
+        ...document.querySelectorAll('#games-grid [data-game-card]'),
+        ...document.querySelectorAll('#json-catalog-grid article')
+      ];
+      if (!allCards.length) return;
+
+      const matched = allCards.filter((card) => {
+        const text = card.textContent || '';
+        const rule = gameRules.find((r) => text.includes(r.key));
+        if (!rule) return true;
+        return rule.players.includes(players) && rule.time.includes(time) && rule.brain.includes(brain);
+      });
+
+      const finalCards = matched.length ? matched : allCards.filter((card) => {
+        const text = card.textContent || '';
+        const rule = gameRules.find((r) => text.includes(r.key));
+        return rule ? rule.brain.includes(brain) : true;
+      });
+
+      allCards.forEach((card) => {
+        card.classList.toggle('hidden', !finalCards.includes(card));
+      });
+
+      const countEl = document.getElementById('results-count');
+      if (countEl) {
+        countEl.textContent = `Підібрано: ${finalCards.length} (${players} • ${time} • мізки: ${brain})`;
+      }
+    }
+
+    document.querySelectorAll('.quiz-option').forEach((btn) => {
+      btn.addEventListener('click', () => setTimeout(applySmartMatcherFilter, 10));
+    });
+  })();
+</script>
 </body>
 </html>
