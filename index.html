@@ -67,6 +67,59 @@
       },
     };
   </script>
+  <script>
+  (function () {
+    const savedTheme = localStorage.getItem('boardgwiki-theme') || 'dark';
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-theme');
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
+<style>
+  html.light-theme body,
+  html.light-theme .bg-bg-main,
+  html.light-theme .bg-slate-950\/90,
+  html.light-theme .bg-slate-900\/95,
+  html.light-theme .bg-slate-900\/90,
+  html.light-theme .bg-\[\#121114\] {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+  }
+  html.light-theme header,
+  html.light-theme footer,
+  html.light-theme .bg-bg-header {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  html.light-theme .bg-bg-card,
+  html.light-theme .bg-bg-elevated,
+  html.light-theme .bg-bg-input,
+  html.light-theme .bg-\[\#2B272D\],
+  html.light-theme .bg-\[\#343036\],
+  html.light-theme .bg-slate-800\/80 {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  html.light-theme .text-brand-cream,
+  html.light-theme .text-white,
+  html.light-theme h1,
+  html.light-theme h2,
+  html.light-theme h3,
+  html.light-theme h4 {
+    color: #0f172a !important;
+  }
+  html.light-theme .text-brand-muted,
+  html.light-theme .text-slate-300,
+  html.light-theme .text-slate-200,
+  html.light-theme p {
+    color: #334155 !important;
+  }
+</style>
 
   <!-- Кастомні стилі та змінні :root -->
   <link rel="stylesheet" href="custom-styles.css" />
@@ -186,6 +239,15 @@
           >
             Увійти
           </a>
+          <button
+            id="theme-toggle"
+            data-theme-toggle
+            type="button"
+            aria-label="Перемкнути світлу або темну тему"
+            class="bg-bg-card hover:bg-bg-elevated border border-border-subtle text-brand-cream text-sm font-semibold px-3.5 py-2.5 rounded-2xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            🌓 Тема
+          </button>
         </div>
 
         <!-- Мобільна кнопка бургер-меню -->
@@ -564,6 +626,15 @@
                 </button>
               </div>
             </article>
+          </div>
+          <div class="mt-12 pt-8 border-t border-border-subtle">
+            <div class="flex items-baseline justify-between mb-6">
+              <h4 class="font-philosopher font-bold text-xl sm:text-2xl text-brand-gold">
+                Каталог ігор із локальної бази (data.json)
+              </h4>
+              <span class="text-xs text-brand-muted">Асинхронне завантаження (fetch)</span>
+            </div>
+            <div id="json-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
           </div>
         </div>
       </div>
@@ -1655,5 +1726,65 @@
 <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 <script src="./assets/js/media-plugins.js" defer></script>
 <script src="./assets/js/widget.js" defer></script>
+<script>
+  (function () {
+    // 1. Керування Dark / Light Mode через localStorage
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const isLight = root.classList.toggle('light-theme');
+        root.classList.toggle('dark', !isLight);
+        localStorage.setItem('boardgwiki-theme', isLight ? 'light' : 'dark');
+      });
+    });
+
+    // 2. Асинхронне завантаження карток із data.json
+    async function renderCatalogFromJSON() {
+      const container = document.getElementById('json-catalog-grid');
+      if (!container) return;
+
+      try {
+        const response = await fetch('./data.json');
+        if (!response.ok) {
+          throw new Error(`HTTP помилка: ${response.status}`);
+        }
+        const games = await response.json();
+        container.innerHTML = '';
+
+        games.forEach((game) => {
+          const card = document.createElement('article');
+          card.className =
+            'rounded-2xl overflow-hidden border border-border-subtle bg-bg-card p-5 flex flex-col justify-between transition hover:border-brand-orange';
+
+          card.innerHTML = `
+            <div>
+              <img src="${game.image}" alt="${game.title}" width="400" height="300" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-xl mb-4" />
+              <div class="flex items-center justify-between text-xs text-brand-orange mb-2">
+                <span>${game.genre}</span>
+                <span>★ ${game.rating}</span>
+              </div>
+              <h3 class="text-xl font-bold text-brand-cream mb-2">${game.title}</h3>
+              <p class="text-sm text-brand-muted mb-4">${game.description}</p>
+            </div>
+            <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs text-brand-muted">
+              <span>👥 ${game.players}</span>
+              <span>⏱ ${game.duration}</span>
+              <span>🎯 ${game.difficulty}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (error) {
+        container.innerHTML = `
+          <div class="col-span-full p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-sm text-red-300">
+            Не вдалося завантажити каталог ігор: ${error.message}
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCatalogFromJSON);
+  })();
+</script>
 </body>
 </html>
